@@ -1,22 +1,31 @@
 #!/bin/bash
 
-# 1. Build Docker Image
-docker build -t your-dockerhub-username/system-info-app .
-
-# 2. Push Image to Docker Hub
-docker push your-dockerhub-username/system-info-app
-
-# 3. Start Kubernetes (Minikube)
+# Start Minikube cluster (creates local Kubernetes cluster)
 minikube start
 
-# 4. Deploy Application
+# Connect your terminal to Minikube’s Docker environment
+# So any docker build will be inside Minikube (important!)
+eval $(minikube docker-env)
+
+# Build Docker image from Dockerfile in current directory
+# Image name: system-info-app
+docker build -t system-info-app .
+
+# Delete old deployment if it exists (avoid conflicts)
+kubectl delete -f deployment.yaml --ignore-not-found
+
+# Delete old service if it exists (avoid port conflicts)
+kubectl delete -f service.yaml --ignore-not-found
+
+# Create/Apply new deployment (creates pods)
 kubectl apply -f deployment.yaml
 
-# 5. Expose Service
+# Create/Apply service (exposes app outside cluster)
 kubectl apply -f service.yaml
 
-# 6. Check Pods
+# Check pod status (should be Running)
 kubectl get pods
 
-# 7. Access Application
+# Open application in browser using Minikube service
 minikube service system-info-service
+
