@@ -14,6 +14,7 @@ spec:
     spec:
       containers:
       - name: system-info-container
-        image: your-dockerhub-username/system-info-app
+        image: system-info-app
+        imagePullPolicy: Never
         ports:
         - containerPort: 5000
