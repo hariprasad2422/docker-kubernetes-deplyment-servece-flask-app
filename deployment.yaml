@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: system-info-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: system-info
+  template:
+    metadata:
+      labels:
+        app: system-info
+    spec:
+      containers:
+      - name: system-info-container
+        image: your-dockerhub-username/system-info-app
+        ports:
+        - containerPort: 5000
